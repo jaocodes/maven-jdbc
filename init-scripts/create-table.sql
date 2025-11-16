@@ -6,3 +6,7 @@ CREATE TABLE IF NOT EXISTS public.persons (
 
 INSERT INTO public.persons (name, age)
 VALUES ('Jaocodes Cross', 28);
+
+
+INSERT INTO public.persons (name, age)
+VALUES ('Joana', 18);
