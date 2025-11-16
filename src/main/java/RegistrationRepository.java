@@ -74,7 +74,26 @@ public class RegistrationRepository {
         return list;
     }
 
-    public Registration find(){
-        return null;
+    public Registration findById(Integer registerId){
+        Registration register = null;
+        String sqlString = "SELECT * FROM public.persons WHERE id=?";
+        try{
+            PreparedStatement pst = conn.prepareStatement(sqlString);
+            pst.setInt(1, registerId);
+            ResultSet result = pst.executeQuery();
+            if(result.next()){
+                int id = result.getInt("id");
+                String name = result.getString("name");
+                int age = result.getInt("age");
+
+                register = new Registration();
+                register.setId(id);
+                register.setName(name);
+                register.setAge(age);
+            }
+        } catch (SQLException e) {
+            e.printStackTrace();
+        }
+        return register;
     }
 }

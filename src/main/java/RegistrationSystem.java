@@ -13,8 +13,17 @@ public class RegistrationSystem {
 //        repository.include(register);
 //        repository.change(register);
 //        repository.delete(3);
-        List<Registration> list = repository.getList();
+//        List<Registration> list = repository.getList();
+//
+//        list.forEach(r-> System.out.println(r.getId() + " " + r.getName()+ " "+ r.getAge()));
 
-        list.forEach(r-> System.out.println(r.getId() + " " + r.getName()+ " "+ r.getAge()));
+        Registration register = repository.findById(1);
+
+        if (register != null){
+            System.out.println(register.getId() + " " + register.getName()+ " "+ register.getAge());
+        }else{
+            System.out.println("Cadastro não encontrado");
+        }
+
     }
 }
