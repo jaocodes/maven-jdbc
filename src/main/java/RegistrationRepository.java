@@ -1,6 +1,8 @@
 import java.sql.Connection;
 import java.sql.PreparedStatement;
+import java.sql.ResultSet;
 import java.sql.SQLException;
+import java.util.ArrayList;
 import java.util.List;
 
 public class RegistrationRepository {
@@ -50,7 +52,26 @@ public class RegistrationRepository {
     }
 
     public List<Registration> getList(){
-        return null;
+        List<Registration> list = new ArrayList<>();
+        String sqlString = "SELECT * FROM public.persons";
+        try{
+            PreparedStatement pst = conn.prepareStatement(sqlString);
+            ResultSet result = pst.executeQuery();
+            while(result.next()){
+                int id = result.getInt("id");
+                String name = result.getString("name");
+                int age = result.getInt("age");
+
+                Registration register = new Registration();
+                register.setId(id);
+                register.setName(name);
+                register.setAge(age);
+                list.add(register);
+            }
+        } catch (SQLException e) {
+            e.printStackTrace();
+        }
+        return list;
     }
 
     public Registration find(){
