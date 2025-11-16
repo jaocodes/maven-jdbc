@@ -9,4 +9,12 @@ public class Registration {
     public void setAge(Integer age) {
         this.age = age;
     }
+
+    public Integer getAge() {
+        return age;
+    }
+
+    public String getName() {
+        return name;
+    }
 }
