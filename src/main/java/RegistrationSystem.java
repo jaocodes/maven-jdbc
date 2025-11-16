@@ -7,9 +7,6 @@ public class RegistrationSystem {
         register.setName("Novo nome");
         register.setAge(50);
 
-        repository.save(register);
-
-
-
+        repository.include(register);
     }
 }
