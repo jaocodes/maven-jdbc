@@ -37,7 +37,17 @@ public class RegistrationRepository {
         }
     }
 
-    public void delete(Integer registerId){}
+    public void delete(Integer registerId){
+        String sqlString = "DELETE FROM public.persons WHERE id=?";
+        try {
+            PreparedStatement pst = conn.prepareStatement(sqlString);
+            pst.setInt(1, registerId);
+            pst.execute();
+            System.out.println("Registro excluído com sucesso!");
+        }catch (Exception e){
+            e.printStackTrace();
+        }
+    }
 
     public List<Registration> getList(){
         return null;

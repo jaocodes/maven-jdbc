@@ -9,6 +9,7 @@ public class RegistrationSystem {
         register.setId(3);
 
 //        repository.include(register);
-        repository.change(register);
+//        repository.change(register);
+        repository.delete(3);
     }
 }
