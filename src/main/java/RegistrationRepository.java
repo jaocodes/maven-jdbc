@@ -23,7 +23,19 @@ public class RegistrationRepository {
         }
     }
 
-    public void change(Registration register){}
+    public void change(Registration register){
+        String sqlString = "UPDATE public.persons SET name=?, age=? WHERE id=?";
+        try{
+            PreparedStatement pst = conn.prepareStatement(sqlString);
+            pst.setString(1, register.getName());
+            pst.setInt(2, register.getAge());
+            pst.setInt(3,register.getId());
+
+            pst.execute();
+        }catch (SQLException e){
+            System.out.println(e.getMessage());
+        }
+    }
 
     public void delete(Integer registerId){}
 

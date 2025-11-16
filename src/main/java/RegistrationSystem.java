@@ -4,9 +4,11 @@ public class RegistrationSystem {
         ConnFactory.connect();
         RegistrationRepository repository = new RegistrationRepository();
         Registration register = new Registration();
-        register.setName("Novo nome");
-        register.setAge(50);
+        register.setName("New name");
+        register.setAge(60);
+        register.setId(3);
 
-        repository.include(register);
+//        repository.include(register);
+        repository.change(register);
     }
 }
