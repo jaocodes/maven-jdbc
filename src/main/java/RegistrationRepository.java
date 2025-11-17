@@ -13,7 +13,7 @@ public class RegistrationRepository {
     }
 
     public void include(Registration register){
-        String sqlString = "INSERT INTO public.persons (name, age) VALUES (?, ?);";
+        String sqlString = "INSERT INTO public.people (name, age) VALUES (?, ?);";
         try{
             PreparedStatement pst = conn.prepareStatement(sqlString);
             pst.setString(1, register.getName());
@@ -26,7 +26,7 @@ public class RegistrationRepository {
     }
 
     public void change(Registration register){
-        String sqlString = "UPDATE public.persons SET name=?, age=? WHERE id=?";
+        String sqlString = "UPDATE public.people SET name=?, age=? WHERE id=?";
         try{
             PreparedStatement pst = conn.prepareStatement(sqlString);
             pst.setString(1, register.getName());
@@ -40,7 +40,7 @@ public class RegistrationRepository {
     }
 
     public void delete(Integer registerId){
-        String sqlString = "DELETE FROM public.persons WHERE id=?";
+        String sqlString = "DELETE FROM public.people WHERE id=?";
         try {
             PreparedStatement pst = conn.prepareStatement(sqlString);
             pst.setInt(1, registerId);
@@ -53,7 +53,7 @@ public class RegistrationRepository {
 
     public List<Registration> getList(){
         List<Registration> list = new ArrayList<>();
-        String sqlString = "SELECT * FROM public.persons";
+        String sqlString = "SELECT * FROM public.people";
         try{
             PreparedStatement pst = conn.prepareStatement(sqlString);
             ResultSet result = pst.executeQuery();
@@ -76,7 +76,7 @@ public class RegistrationRepository {
 
     public Registration findById(Integer registerId){
         Registration register = null;
-        String sqlString = "SELECT * FROM public.persons WHERE id=?";
+        String sqlString = "SELECT * FROM public.people WHERE id=?";
         try{
             PreparedStatement pst = conn.prepareStatement(sqlString);
             pst.setInt(1, registerId);

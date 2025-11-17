@@ -14,7 +14,7 @@ public class JDBCPostgres {
 
             System.out.println("Conexão realizada com sucesso");
 
-            String sqlString = "INSERT INTO public.persons (name, age) VALUES (?, ?);";
+            String sqlString = "INSERT INTO public.people (name, age) VALUES (?, ?);";
             String name = "Jhon";
             Integer age = 29;
 

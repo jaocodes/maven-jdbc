@@ -9,7 +9,7 @@ public class RegistrationSystem {
 //        register.setName("New name");
 //        register.setAge(60);
 //        register.setId(3);
-
+//
 //        repository.include(register);
 //        repository.change(register);
 //        repository.delete(3);
@@ -17,10 +17,10 @@ public class RegistrationSystem {
 //
 //        list.forEach(r-> System.out.println(r.getId() + " " + r.getName()+ " "+ r.getAge()));
 
-        Registration register = repository.findById(1);
+        Registration newRegister = repository.findById(1);
 
-        if (register != null){
-            System.out.println(register.getId() + " " + register.getName()+ " "+ register.getAge());
+        if (newRegister != null){
+            System.out.println(newRegister.getId() + " " + newRegister.getName()+ " "+ newRegister.getAge());
         }else{
             System.out.println("Cadastro não encontrado");
         }
